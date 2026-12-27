@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Mezun Bilgi Sistemi{% endblock %}</title>
+{% block meta %}<meta name="robots" content="noindex">{% endblock %}
+<link rel="icon" href="{% static 'logo.png' %}">
+<link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+<link rel="stylesheet" href="{% static 'app.css' %}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{% url 'anasayfa' %}"><img class="amblem" src="{% static 'logo.png' %}" alt=""><span>Mezun Bilgi Sistemi<small>Çankaya Üniversitesi mezunları için</small></span></a>
+  <span class="chip">Öğrenci projesi prototipi · resmî site değil</span>
+  <div class="who">
+    {% if TEST_PROVIDERS %}<a href="{% url 'test-kutu' %}">Test kutusu</a>{% endif %}
+    {% if request.graduate %}<span>{{ request.graduate.full_name }}<small>Mezun</small></span>
+    {% elif request.staff %}<span>{{ request.user }}<small>{{ request.staff.role_label }}{% if request.staff.role %} · {{ request.staff.scope_label }}{% endif %}</small></span>
+      {% for kod, ad in request.staff.other_roles %}<form method="post" action="{% url 'rol' %}">{% csrf_token %}<button class="btn btn-koyu btn-sm" name="rol" value="{{ kod }}">{{ ad }} rolüne geç</button></form>{% endfor %}
+    {% endif %}
+    {% if request.graduate or request.staff %}<form method="post" action="{% url 'cikis' %}">{% csrf_token %}<button class="btn btn-koyu btn-sm">Çıkış</button></form>
+    {% elif page != 'giris' %}<a class="btn btn-sari btn-sm" href="{% url 'giris' %}">Giriş yap</a>{% endif %}
+  </div>
+</header>
+{% if nav and not halka_acik %}<div class="shell"><nav class="side" aria-label="Bölümler"><div>{% for ad, baslik, sayi in nav %}<a href="{% url ad %}" {% if ad == page or ad == ust %}class="on" aria-current="page"{% endif %}>{{ baslik }}{% if sayi %}<b>{{ sayi }}</b>{% endif %}</a>{% endfor %}{% for baslik, url in dis_baglantilar %}<a href="{{ url }}" target="_blank" rel="noopener">{{ baslik }}<span aria-hidden="true">↗</span><span class="visually-hidden">(üniversite sitesinde, yeni sekmede açılır)</span></a>{% endfor %}</div></nav>{% endif %}
+<main class="{% block main_class %}{% endblock %}">
+  {% for m in messages %}<div class="note {% if m.tags == 'error' %}crit{% elif m.tags == 'success' %}good{% endif %}" role="status">{{ m }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+{% if nav and not halka_acik %}</div>{% endif %}
+<footer><span>Bu sitedeki tüm kişi ve kayıtlar kurgusaldır.</span><a href="{% url 'gizlilik' %}">Gizlilik</a></footer>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'app.js' %}" defer></script>
+</body>
+</html>

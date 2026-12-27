@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Yetkiniz yok{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>Bu içeriğe yetkiniz yok</h1><p>Rolünüz veya görev alanınız bu kaydı kapsamıyor. Görev alanınız değiştiyse mezun birimi yöneticisine başvurun.</p><a class="btn btn-primary" href="{% url 'anasayfa' %}">Ana sayfaya dön</a></div>{% endblock %}

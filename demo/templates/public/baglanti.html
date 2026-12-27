@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Devam et{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>{% if kurtarma %}Telefon numaranızı yenileyin{% else %}Girişi tamamlayın{% endif %}</h1><p>Bağlantı bir kez kullanılabilir.</p><form method="post">{% csrf_token %}<button class="btn btn-primary w-100">Devam et</button></form></div>{% endblock %}

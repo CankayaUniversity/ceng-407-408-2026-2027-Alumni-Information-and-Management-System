@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Giriş · Mezun Bilgi Sistemi{% endblock %}{% block meta %}<meta name="description" content="Mezun Bilgi Sistemi'ne e-Devlet ile veya doğrulanmış e-posta adresinizle giriş yapın.">{% endblock %}
+{% block main_class %}solo{% endblock %}
+{% block content %}<h1>Giriş</h1>
+<div class="grid2">
+<section class="panel"><h2>Mezun girişi</h2><p>Öğrenci numaranızı bilmeniz gerekmez. Mezuniyet kaydınız kimliğinizle bulunur.</p>
+<form method="post" action="{% url 'giris-kimlik' %}">{% csrf_token %}<button class="btn btn-primary w-100" name="tur" value="mezun">e-Devlet ile giriş yap</button></form>
+<hr><p class="mb-1"><a href="{% url 'kayit-bul' %}">e-Devlet kullanamıyorum</a></p><p class="mb-0"><a href="{% url 'kurtarma' %}">Telefon numaram değişti, sisteme giremiyorum</a></p></section>
+<section class="panel"><h2>Personel girişi</h2><p>Mezun birimi, kart personeli ve bölüm koordinatörleri kurum hesabıyla girer.</p>
+<form method="post" action="{% url 'giris-kimlik' %}">{% csrf_token %}<button class="btn btn-outline-primary w-100" name="tur" value="personel">Kurum hesabıyla giriş yap</button></form></section>
+</div>{% endblock %}

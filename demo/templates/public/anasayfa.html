@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load static %}{% block title %}Mezun Bilgi Sistemi · Mezun kartı başvurusu ve mezun avantajları{% endblock %}
+{% block meta %}<meta name="description" content="Çankaya Üniversitesi mezunları mezun kartına başvurabilir, başvurusunu izleyebilir ve anlaşmalı kurumların listesine ulaşabilir."><link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}/">{% endblock %}
+{% block main_class %}solo{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><h1>Mezun kartınıza çevrim içi başvurun</h1>
+  <p>Fotoğrafınızı yükleyin, teslimat adresinizi seçin ve kartınızın hangi aşamada olduğunu buradan izleyin.</p>
+  <a class="btn btn-sari btn-lg" href="{% url 'giris' %}">Giriş yap</a> <a class="btn btn-koyu btn-lg" href="{% url 'kurtarma' %}">Sisteme giremiyorum</a></div>
+  <div class="kart" aria-hidden="true"><div class="d-flex justify-content-between"><strong>Mezun Kartı</strong><img class="amblem" src="{% static 'logo.png' %}" alt=""></div><div class="d-flex gap-3 align-items-end"><span class="foto"></span><span><strong>Ad Soyad</strong><br>Bölüm · Mezuniyet yılı</span></div></div>
+</section>
+<section class="panel"><h2>Başvuru nasıl ilerler?</h2><ol class="mb-0"><li>e-Devlet ile giriş yapın. e-Devlet kullanamıyorsanız doğrulanmış e-postanıza bağlantı isteyin.</li><li>Telefonunuzu, e-postanızı ve teslimat adresinizi tamamlayın.</li><li>Fotoğrafınızı yükleyip başvuruyu gönderin.</li><li>Onay, basım ve gönderim adımlarını portaldan ve e-postadan izleyin.</li></ol></section>
+<section class="panel"><h2>Mezun kartı avantajları</h2><p>Mezun kartının geçtiği kurumların güncel listesi üniversitenin sitesinde yayımlanır.</p><a class="btn btn-outline-primary" href="{{ ayar.partners_url }}" target="_blank" rel="noopener">Anlaşmalı kurumları gör</a></section>
+{% if ayar.newsletter_url %}<section class="panel"><h2>E-bülten</h2><p>Öğrenci Dekanlığının e-bülten sayıları üniversitenin sitesinde yayımlanır.</p><a class="btn btn-outline-primary" href="{{ ayar.newsletter_url }}" rel="noopener" target="_blank">E-bülteni aç</a></section>{% endif %}
+{% endblock %}

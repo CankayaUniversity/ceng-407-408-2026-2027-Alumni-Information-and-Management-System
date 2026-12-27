@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Sisteme giremiyorum{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>Sisteme giremiyorum</h1><p>Eski telefonunuza erişmeniz gerekmez. Önce kaydın size ait olduğunu doğrulayın, sonra yeni numaranıza kod gönderelim.</p>
+<form method="post" action="{% url 'giris-kimlik' %}">{% csrf_token %}<button class="btn btn-primary w-100" name="tur" value="kurtarma">e-Devlet ile doğrula</button></form>
+<hr><a class="btn btn-outline-primary w-100" href="{% url 'kurtarma-kayit' %}">Doğrulanmış e-postama bağlantı gönder</a></div>{% endblock %}

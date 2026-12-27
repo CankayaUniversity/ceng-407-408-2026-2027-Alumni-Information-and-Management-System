@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{ baslik }}{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>{{ baslik }}</h1><p>{{ metin }}</p><a class="btn btn-primary" href="{% url 'anasayfa' %}">Ana sayfaya dön</a></div>{% endblock %}

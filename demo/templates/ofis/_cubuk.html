@@ -1,0 +1,1 @@
+{% if veri %}<div class="bars">{% for b in veri %}<span>{{ b.label }}</span><div class="bar" style="width:{{ b.pct|stringformat:'.1f' }}%" title="{{ b.label }}: {{ b.value }}"></div><span class="n">{{ b.value }}</span>{% endfor %}</div>{% else %}<p class="muted mb-0">Bu aralıkta kayıt yok.</p>{% endif %}

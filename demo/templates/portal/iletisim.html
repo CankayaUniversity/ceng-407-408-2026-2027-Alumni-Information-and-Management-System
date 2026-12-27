@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}İletişim bilgilerim{% endblock %}
+{% block content %}<h1>İletişim bilgilerim</h1>
+{% if ilk %}<div class="note">Devam etmek için telefon ve e-posta bilgilerinizi tamamlayın.</div>{% endif %}
+<section class="panel" style="max-width:520px"><form method="post" class="d-grid gap-3" novalidate>{% csrf_token %}{% alan form.phone %}{% alan form.email %}<button class="btn btn-primary">Kaydet</button></form>
+{% if kayit.email %}<hr>{% if kayit.email_verified_at %}<p class="mb-0"><span class="pill success">E-posta doğrulandı</span></p>{% else %}<p>E-posta adresiniz henüz doğrulanmadı. Doğrulama bağlantısı adresinize gönderildi.</p><form method="post">{% csrf_token %}<button class="btn btn-outline-primary btn-sm" name="islem" value="dogrula">Yeniden gönder</button></form>{% endif %}{% endif %}</section>{% endblock %}

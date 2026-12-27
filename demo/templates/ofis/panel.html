@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block title %}Analiz paneli{% endblock %}
+{% block content %}<h1>Analiz paneli</h1>{% include "ofis/_suzgec.html" %}
+<div class="tiles">{% for ad, sayi, tur, alt in p.tiles %}<a class="tile" href="{% url 'rapor-tur' tur %}?{{ sorgu }}{% if alt %}&only={{ alt }}{% endif %}"><b class="num">{{ sayi }}</b><span>{{ ad }}</span></a>{% endfor %}
+<div class="tile"><b class="num">{% if p.average_days is not None %}{{ p.average_days }} gün{% else %}–{% endif %}</b><span>Başvurudan basıma ortalama</span></div><div class="tile"><b class="num">{% if p.reject_rate is not None %}%{{ p.reject_rate }}{% else %}–{% endif %}</b><span>Ret oranı</span></div></div>
+<p class="muted small mb-0">Başvuru ve kararlar başvuru tarihine, gönderim ve iadeler kargo çıkış tarihine, mezuniyetler mezuniyet tarihine göre sayılır.{% if obs_son %} Son OBS aktarımı: {{ obs_son|date:"j F Y, H:i" }}.{% endif %}</p>
+<div class="grid2">
+<section class="panel wide"><h2>Aylara göre başvuru</h2>{% if p.months %}<div class="scroll"><div class="cols">{% for m in p.months %}<div title="{{ m.label }}: {{ m.value }} başvuru">{{ m.value }}<i style="height:{{ m.pct|stringformat:'.1f' }}%"></i></div>{% endfor %}</div><div class="cols-x">{% for m in p.months %}<span>{{ m.label|slice:":2" }}<br>{{ m.label|slice:"5:" }}</span>{% endfor %}</div></div>{% else %}<p class="muted mb-0">Bu aralıkta kayıt yok.</p>{% endif %}</section>
+<section class="panel"><h2>Başvuruların durumu</h2>{% include "ofis/_cubuk.html" with veri=p.statuses %}</section>
+<section class="panel"><h2>Ret gerekçeleri</h2>{% include "ofis/_cubuk.html" with veri=p.reasons %}</section>
+<section class="panel"><h2>Şehir dışı gönderimler, iller</h2>{% include "ofis/_cubuk.html" with veri=p.provinces %}</section>
+{% if fakulteler|length > 1 %}<section class="panel"><h2>Fakültelere göre başvuru</h2>{% include "ofis/_cubuk.html" with veri=p.faculties %}</section>{% endif %}
+<section class="panel"><h2>Bölümlere göre başvuru</h2>{% include "ofis/_cubuk.html" with veri=p.departments %}</section>
+<section class="panel"><h2>Yıllara göre karşılaştırma</h2><table class="table num"><thead><tr><th>Yıl</th><th>Mezuniyet</th><th>Başvuru</th><th>Gönderim</th></tr></thead><tbody>{% for yil, d in p.years %}<tr><td>{{ yil }}</td><td>{{ d.grads }}</td><td>{{ d.apps }}</td><td>{{ d.ships }}</td></tr>{% endfor %}</tbody></table></section>
+</div>{% endblock %}

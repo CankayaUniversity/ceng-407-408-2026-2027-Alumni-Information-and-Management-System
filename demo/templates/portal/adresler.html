@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Adreslerim{% endblock %}
+{% block content %}<h1>Adreslerim</h1><p class="muted mb-0">Kartınız, başvuruda seçtiğiniz adrese gönderilir.</p>
+<datalist id="iller">{% for il in iller %}<option value="{{ il }}">{% endfor %}</datalist>
+<div class="grid2">
+<section class="panel"><h2>Ev adresi</h2><form method="post" class="d-grid gap-3" novalidate>{% csrf_token %}{% for field in ev %}{% alan field %}{% endfor %}<button class="btn btn-primary" name="tur" value="HOME">Ev adresini kaydet</button></form></section>
+<section class="panel"><h2>İş yeri adresi</h2><form method="post" class="d-grid gap-3" novalidate>{% csrf_token %}{% for field in is_yeri %}{% alan field %}{% endfor %}<button class="btn btn-primary" name="tur" value="WORK">İş yeri adresini kaydet</button></form></section>
+</div>{% endblock %}

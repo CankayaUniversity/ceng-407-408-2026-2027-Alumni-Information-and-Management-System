@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}E-posta doğrulama{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>E-posta adresinizi doğrulayın</h1><p>Doğrulanmış adres, e-Devlet kullanamadığınızda giriş bağlantısı almak için kullanılır.</p><form method="post">{% csrf_token %}<button class="btn btn-primary w-100">Adresimi doğrula</button></form></div>{% endblock %}

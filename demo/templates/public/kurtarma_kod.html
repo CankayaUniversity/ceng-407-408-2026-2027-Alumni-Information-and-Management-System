@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Kodu girin{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>Kodu girin</h1><p>{{ telefon|telefon }} numarasına gönderilen kodu yazın. Kod 5 dakika geçerlidir.</p><form method="post" class="d-grid gap-3" novalidate>{% csrf_token %}{% alan form.code %}<button class="btn btn-primary">Numaramı kaydet</button></form><p class="mt-3 mb-0"><a href="{% url 'kurtarma-telefon' %}">Kod gelmedi veya numara yanlış</a></p></div>{% endblock %}

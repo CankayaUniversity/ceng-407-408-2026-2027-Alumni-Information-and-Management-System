@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}İşlem kayıtları{% endblock %}
+{% block content %}<h1>İşlem kayıtları</h1><section class="panel scroll"><table class="table"><thead><tr><th>Zaman</th><th>Personel</th><th>İşlem</th><th>Kayıt</th></tr></thead><tbody>{% for k in sayfa %}<tr><td>{{ k.at|date:"d.m.Y H:i:s" }}</td><td>{{ k.actor|default:"Sistem" }}</td><td>{{ k.action }}</td><td>{{ k.target }}</td></tr>{% endfor %}</tbody></table>{% include "ofis/_sayfalar.html" %}</section>{% endblock %}

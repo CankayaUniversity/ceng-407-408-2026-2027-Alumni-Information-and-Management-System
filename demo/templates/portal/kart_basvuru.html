@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Mezun kartı başvurusu{% endblock %}
+{% block content %}<h1>Mezun kartı başvurusu</h1>
+{% if app %}<div class="note warn">Taslak kayıtlı. Fotoğraf yükleyip gönderene kadar başvurunuz ofise ulaşmaz.</div>{% endif %}
+<form method="post" enctype="multipart/form-data" data-foto class="d-grid gap-3">{% csrf_token %}
+<section class="panel"><h2>Diploma</h2><div class="d-grid gap-2">{% for d in diplomalar %}<label class="choice"><input class="form-check-input" type="radio" name="diploma" value="{{ d.pk }}" {% if app.degree_id == d.pk or not app and forloop.first %}checked{% endif %} required><span>{{ d.department }}<small>{{ d.get_degree_level_display }} · {{ d.graduation_date|date:"Y" }}</small></span></label>{% endfor %}</div></section>
+<section class="panel"><h2>Teslimat</h2>{% include "portal/_teslimat.html" with secili=app.delivery_method|default:"HOME" %}</section>
+<section class="panel"><h2>Fotoğraf</h2><p>Son altı ayda çekilmiş, arka planı beyaz, yüzünüzün önden göründüğü bir vesikalık yükleyin. {% if not ESNEK %}JPG veya PNG, en fazla 5 MB.{% endif %}</p>
+<input class="form-control" type="file" name="foto" accept="{% if ESNEK %}image/*{% else %}image/jpeg,image/png{% endif %}" aria-label="Fotoğraf"><img data-onizleme class="face-lg mt-3" alt="Seçilen fotoğraf" hidden></section>
+<div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" name="islem" value="gonder" data-gonder>Başvuruyu gönder</button><button class="btn btn-outline-primary" name="islem" value="taslak">Taslak olarak sakla</button></div>
+</form>{% endblock %}

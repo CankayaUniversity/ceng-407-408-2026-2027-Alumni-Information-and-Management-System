@@ -1,25 +1,68 @@
-# Alumni portal prototype
+# Mezun Bilgi Sistemi
 
-This CENG 407 prototype demonstrates how a graduate can replace a rejected card photo and how the Alumni Office can review it. The interface is in Turkish. This is a student project, not a university service.
+Mezun kartı başvurusu, fotoğraf onayı, basım, gönderim ve raporlama için Django uygulaması. CENG 407/408 bitirme projesi. Bütün kişiler ve kayıtlar kurgusaldır.
 
-## Run locally
+## Çalıştırma
 
-Download the repository and open `demo/index.html` in a browser. No installation, server, network connection or credentials are required. Use the built-in sample photo and fictional records.
+**Docker olmadan (Windows):** `baslat.bat` dosyasına çift tıklayın. İlk açılışta veritabanını kurar, demo verisini yükler, uygulamayı <http://localhost:8000> adresinde açar. Veriler SQLite dosyasında (`var/`) durur.
 
-## Try the review workflow
+**Docker ile (PostgreSQL 18 ve Mailpit):** `.env.example` dosyasını `.env` adıyla kopyalayıp değerleri değiştirin.
 
-1. Select **e-Devlet ile giriş yap (simülasyon)**, then **Deniz Yıldırım olarak devam et**.
-2. Read the rejection reason. Select **Örnek fotoğraf kullan** and **Yeni fotoğrafı gönder**.
-3. Switch to **Mezun Ofisi**. Open **Başvurular** and select **Yeniden yüklendi**. Find Deniz Yıldırım and select **Onayla**.
-4. Return to **Mezun**. The card should now show **Basım bekliyor**.
-5. Open **Mezun Ofisi → Raporlar**. Choose a date range and select **Excel’e aktar** to preview the rows for copying into a spreadsheet.
+```
+docker compose up --build
+```
 
-Refresh the page to start over. The demo generates 141 fictional applications with seed 407 and uses 17 December 2026 as its reference date. Changes stay in memory for the current page session.
+Docker kurulumu henüz denenmedi.
 
-## Prototype limits
+Uygulama <http://localhost:8000>, posta kutusu <http://localhost:8025> adresinde açılır.
 
-Role switching, OBS checks, e-Devlet sign-in, shipping and email notifications are simulations. There is no live backend or database connection. Bulk updates accept CSV data. The report preview does not create an XLSX file.
+Demo verisini baştan kurmak için `sifirla.bat` dosyasını çalıştırın. Kimlerle giriş yapılacağı ve sunum akışı: [docs/KULLANIM.md](docs/KULLANIM.md)
 
-## Portraits
+İlk tarayıcı prototipi [index.html](index.html) dosyasındadır. Uygulamadan bağımsızdır, tarayıcıda tek başına açılır.
 
-The original demo credits the [SFHQ dataset](https://github.com/SelfishGene/SFHQ-dataset) for the embedded synthetic portraits. The MIT license notice is included in the HTML file.
+## Yapı
+
+| Klasör | Görev |
+| --- | --- |
+| `accounts` | Giriş, telefon kurtarma, roller, görev atamaları, işlem kaydı |
+| `graduates` | Mezun, diploma, iletişim, adres, OBS aktarımı, mezun portalı |
+| `cards` | Başvuru, fotoğraf sürümleri, karar, durum makinesi, iş kuyruğu, Excel ile aktarma |
+| `shipping` | Gönderim, iade, il ve ilçe denetimi |
+| `notifications` | E-posta işleri, hatırlatma, arka plan süreci (`run_worker`) |
+| `reporting` | Raporlar, analiz paneli, Excel, CSV ve fotoğraf paketi |
+| `catalogue` | Ayarlar (anlaşmalı kurumlar sayfasının ve e-bültenin adresi dâhil) |
+| `testproviders` | Test e-Devlet, test OBS, test SMS, demo verisi |
+
+Kart durumu yalnızca `cards/services.py` içindeki `move` ile değişir. Durum, geçmiş, iş kuyruğu ve e-posta işi aynı veritabanı işleminde yazılır.
+
+## Testler
+
+```
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe -m pytest
+```
+
+Eşzamanlılık testleri yalnızca PostgreSQL ile çalışır. Bunun için `DATABASE_URL` tanımlayın. Son sonuçlar: [docs/TEST-SONUCLARI.md](docs/TEST-SONUCLARI.md)
+
+## Gerçek bağlantılara geçiş
+
+`TEST_PROVIDERS=0` yapıldığında uygulama, gerçek bağlantılar tanımlanmadan açılmaz.
+
+| Değişken | Uygulanacak sınıf |
+| --- | --- |
+| `IDENTITY_PROVIDER` | `accounts.identity.IdentityProvider` |
+| `OBS_ADAPTER` | `graduates.obs.ObsAdapter` |
+| `SMS_SENDER` | `accounts.identity.SmsSender` |
+| `EMAIL_HOST` | Kurumun SMTP sunucusu |
+
+Canlı kurulumda ayrıca `DEBUG=0`, `HTTPS=1`, `SECRET_KEY` ve `ALLOWED_HOSTS` tanımlanır.
+
+## Bu sürümde olmayanlar
+
+- Yapay zekâ özelliği, canlı e-Devlet, canlı OBS ve gerçek SMS sonraki döneme bırakıldı.
+- Test e-Devlet ayrı bir kapsayıcı değildir, uygulamanın içinde çalışır.
+- Aydınlatma metni ve saklama süreleri üniversiteden onay bekler.
+
+## Lisanslar
+
+Bootstrap 5.3.3 (MIT). İl ve ilçe verisi turkey-neighbourhoods 4.0.3 (MIT). Demo portreleri SFHQ veri kümesinden sentetik yüzlerdir (MIT). Raleway yazı tipi (SIL OFL 1.1). Lisans metinleri `licenses` ve `static/vendor` klasörlerindedir.

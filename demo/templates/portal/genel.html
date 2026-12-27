@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Genel bakış{% endblock %}
+{% block content %}<h1>Merhaba {{ request.graduate.full_name }}</h1>
+<div class="grid2">
+<section class="panel"><h2>Mezun kartım</h2>
+{% if app and app.status != 'DRAFT' %}<p>{{ app.status|durum }}</p>{% if app.status == 'CORRECTION' %}<p>Yeni bir fotoğraf yüklemeniz gerekiyor.</p>{% elif son_olay %}<p class="muted">Son güncelleme: {{ son_olay.at|date:"j F Y, H:i" }}</p>{% endif %}<a class="btn btn-primary" href="{% url 'kartim' %}">{% if app.status == 'CORRECTION' %}Yeni fotoğraf yükle{% else %}Başvuruyu izle{% endif %}</a>
+{% elif app %}<p>Tamamlanmamış bir başvurunuz var. Fotoğraf yükleyene kadar ofise ulaşmaz.</p><a class="btn btn-primary" href="{% url 'kartim' %}">Başvuruyu tamamla</a>
+{% elif request.graduate.card_declined_at %}<p>Kart istemediğinizi {{ request.graduate.card_declined_at|date:"j F Y" }} tarihinde bildirdiniz.</p><a class="btn btn-outline-primary" href="{% url 'kartim' %}">Yine de başvur</a>
+{% else %}<p>Henüz kart başvurunuz yok.</p><a class="btn btn-primary" href="{% url 'kartim' %}">Karta başvur</a>
+<details class="mt-3"><summary>Kart istemiyorum</summary><form method="post" action="{% url 'kart-istemiyorum' %}" class="mt-2">{% csrf_token %}<div class="form-check mb-2"><input class="form-check-input" type="checkbox" name="izin" value="1" id="izin"><label class="form-check-label" for="izin">Kart avantajlarını anlatan bir e-posta almak istiyorum.</label></div><button class="btn btn-outline-primary btn-sm">Tercihimi kaydet</button></form></details>{% endif %}</section>
+<section class="panel"><h2>Diplomalarım</h2><ul class="list-unstyled mb-0">{% for d in diplomalar %}<li class="mb-2"><strong>{{ d.department }}</strong><br><span class="muted">{{ d.department.faculty }} · {{ d.get_degree_level_display }} · {{ d.graduation_date|date:"j F Y" }}{% if d.student_number %} · No {{ d.student_number }}{% endif %}</span></li>{% endfor %}</ul><p class="muted small mt-2 mb-0">Bu bilgiler öğrenci bilgi sisteminden gelir ve buradan değiştirilemez.</p></section>
+{% with c=request.graduate.contact %}<section class="panel"><h2>İletişim</h2><p class="mb-2">{{ c.phone|telefon }}<br>{{ c.email }} {% if c.email_verified_at %}<span class="pill success">Doğrulandı</span>{% else %}<span class="pill warning">Doğrulanmadı</span>{% endif %}</p><a href="{% url 'iletisim' %}">Güncelle</a></section>{% endwith %}
+{% if ayar.newsletter_url %}<section class="panel"><h2>E-bülten</h2><p>Öğrenci Dekanlığının e-bülten sayıları üniversitenin sitesinde yayımlanır.</p><a class="btn btn-outline-primary" href="{{ ayar.newsletter_url }}" target="_blank" rel="noopener">E-bülteni aç</a></section>{% endif %}
+</div>{% endblock %}

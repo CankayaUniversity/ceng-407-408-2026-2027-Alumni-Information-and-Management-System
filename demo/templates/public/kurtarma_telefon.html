@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Yeni telefon{% endblock %}{% block main_class %}narrow{% endblock %}
+{% block content %}<div class="panel"><h1>Yeni telefon numaranız</h1><p>Bu numaraya 6 haneli bir kod göndereceğiz.</p><form method="post" class="d-grid gap-3" novalidate>{% csrf_token %}{% alan form.phone %}<button class="btn btn-primary">Kod gönder</button></form></div>{% endblock %}
